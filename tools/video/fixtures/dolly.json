@@ -1,0 +1,40 @@
+{
+  "wide": {
+    "preset": "wide",
+    "lens": 35,
+    "startMm": [
+      0,
+      -3000,
+      900
+    ],
+    "targetMm": [
+      0,
+      0,
+      900
+    ],
+    "distanceMm": 400,
+    "first": 1,
+    "last": 60,
+    "track": true,
+    "ease": true
+  },
+  "normal": {
+    "preset": "normal",
+    "lens": 50,
+    "startMm": [
+      300,
+      -2600,
+      1150
+    ],
+    "targetMm": [
+      0,
+      0,
+      900
+    ],
+    "distanceMm": 300,
+    "first": 1,
+    "last": 60,
+    "track": true,
+    "ease": true
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "offsetMm": {"unit":"mm","length":3,"default":[0,-1000,200],"min":-100000,"max":100000},
+  "first": {"unit":"frame","default":1,"min":1,"max":1048573},
+  "last": {"unit":"frame","default":72,"min":2,"max":1048574}
+}

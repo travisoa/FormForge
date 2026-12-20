@@ -1,0 +1,7 @@
+{
+  "panDeg": {"unit":"deg","length":2,"default":[-15,15],"min":-360,"max":360},
+  "tiltDeg": {"unit":"deg","length":2,"default":[0,0],"min":-89.9,"max":89.9},
+  "first": {"unit":"frame","default":1,"min":1,"max":1048573},
+  "last": {"unit":"frame","default":72,"min":2,"max":1048574},
+  "ease": {"unit":"bool","default":true}
+}

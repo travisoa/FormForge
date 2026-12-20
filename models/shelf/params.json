@@ -1,0 +1,9 @@
+[
+  { "key": "widthMm", "label": "架宽", "type": "number", "unit": "mm", "scope": "web", "min": 600, "max": 1200, "step": 1, "default": 800 },
+  { "key": "shelfCount", "label": "层数", "type": "integer", "scope": "web", "min": 2, "max": 6, "step": 1, "default": 4 },
+  { "key": "depthMm", "type": "number", "unit": "mm", "scope": "design", "default": 350 },
+  { "key": "heightMm", "type": "number", "unit": "mm", "scope": "design", "default": 1200 },
+  { "key": "footWidthMm", "type": "number", "unit": "mm", "scope": "design", "default": 40 },
+  { "key": "footDepthMm", "type": "number", "unit": "mm", "scope": "design", "default": 40 },
+  { "key": "footHeightMm", "type": "number", "unit": "mm", "scope": "design", "default": 30 }
+]

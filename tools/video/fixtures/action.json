@@ -1,0 +1,44 @@
+{
+  "look": {
+    "motion": "pan-tilt",
+    "lens": 40,
+    "params": {
+      "first": 1,
+      "last": 60,
+      "panDeg": [
+        -15,
+        12
+      ],
+      "tiltDeg": [
+        -3,
+        -5
+      ],
+      "ease": true
+    }
+  },
+  "move": {
+    "motion": "follow",
+    "lens": 50,
+    "params": {
+      "first": 1,
+      "last": 60,
+      "offsetMm": [
+        -120,
+        -650,
+        290
+      ]
+    }
+  },
+  "focus": {
+    "motion": "rack-focus",
+    "lens": 60,
+    "params": {
+      "first": 1,
+      "last": 60,
+      "pullFirst": 12,
+      "pullLast": 48,
+      "fstop": 1.8,
+      "ease": true
+    }
+  }
+}

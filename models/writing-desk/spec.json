@@ -1,0 +1,25 @@
+{
+  "id": "writing-desk",
+  "source": "blender",
+  "blender": "5.3.1",
+  "targets": ["web", "render", "video"],
+  "toleranceMm": 0.5,
+  "parts": {
+    "writing-desk": { "widthMm": 1300, "depthMm": 650, "heightMm": 750 }
+  },
+  "layout": {
+    "desktop": { "sizeMm": [1300, 32, 650], "centerMm": [0, 734, 0] },
+    "writing-inlay": { "sizeMm": [800, 3.8, 445], "centerMm": [-134, 747.9, 30] },
+    "drawer-case": { "sizeMm": [344, 132, 409], "centerMm": [354, 652, 57.5] },
+    "drawer-pull": { "sizeMm": [143, 12, 14], "centerMm": [354, 653, 315] },
+    "cable-ring": { "sizeMm": [64, 32, 64], "centerMm": [497, 734, -187] }
+  },
+  "glideOffsetMm": [605, 277],
+  "flutes": 23,
+  "web": { "mode": "display" },
+  "video": {
+    "version": "v2", "meshes": 54, "textures": 1,
+    "materials": ["black-walnut", "pine-leather", "satin-brass", "ebony", "saddle-stitch"]
+  },
+  "render": { "views": ["angle", "front"], "width": 960, "height": 1200, "maxDiffRatio": 0.005 }
+}

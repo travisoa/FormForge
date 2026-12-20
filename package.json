@@ -1,0 +1,41 @@
+{
+  "name": "3d-modelling",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build:foot": "node tools/foot.mjs",
+    "export:shelf": "node tools/shelf.mjs",
+    "bbox": "node tools/bbox.mjs",
+    "render": "node tools/check.mjs --render-only",
+    "test:render": "node --test tools/check/render.test.mjs",
+    "test:viewer": "node --test tools/check/viewer.test.mjs",
+    "check": "node tools/check.mjs",
+    "test:video": "node tools/video/test.mjs"
+  },
+  "dependencies": {
+    "lil-gui": "0.21.0",
+    "lucide": "1.94.0",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@gltf-transform/cli": "4.5.1",
+    "@gltf-transform/core": "4.5.1",
+    "@gltf-transform/extensions": "4.5.1",
+    "@gltf-transform/functions": "4.5.1",
+    "@types/node": "26.6.12",
+    "@types/three": "0.187.0",
+    "gltf-validator": "2.0.0-dev.3.10",
+    "pixelmatch": "8.0.0",
+    "playwright": "1.66.1",
+    "pngjs": "7.0.0",
+    "typescript": "7.1.2",
+    "vite": "8.4.4"
+  },
+  "overrides": {
+    "@donmccurdy/caporal": {
+      "glob": "15.0.8"
+    }
+  }
+}

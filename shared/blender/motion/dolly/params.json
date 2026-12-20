@@ -1,0 +1,9 @@
+{
+  "startMm": {"unit":"mm","length":3,"default":[0,-3000,1200],"min":-100000,"max":100000},
+  "direction": {"unit":"vector","length":3,"default":null},
+  "distanceMm": {"unit":"mm","min":-50000,"max":50000,"nonzero":true,"default":300},
+  "first": {"unit":"frame","min":1,"max":1048573,"default":1},
+  "last": {"unit":"frame","min":2,"max":1048574,"default":72},
+  "ease": {"unit":"bool","default":true},
+  "track": {"unit":"bool","default":false}
+}

@@ -1,0 +1,35 @@
+{
+  "move": {
+    "pitchDeg": -3,
+    "motion": "slide",
+    "lens": 40,
+    "params": {
+      "first": 1,
+      "last": 60,
+      "startMm": [
+        -300,
+        -2800,
+        1000
+      ],
+      "direction": [
+        1,
+        0
+      ],
+      "distanceMm": 600,
+      "ease": true
+    }
+  },
+  "turn": {
+    "motion": "orbit",
+    "lens": 50,
+    "params": {
+      "first": 1,
+      "last": 60,
+      "radiusMm": 1300,
+      "heightMm": 240,
+      "startDeg": -25,
+      "sweepDeg": 50,
+      "ease": true
+    }
+  }
+}

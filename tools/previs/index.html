@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; connect-src blob: data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>镜头预演</title>
+<style>
+body{color:#eff4ff;background:#22293b;min-height:96vh;margin:0;display:grid;place-items:center;font:16px system-ui}
+main{width:min(90vw,1280px)}canvas{display:block;width:100%;aspect-ratio:16/9;background:#101727}
+footer{display:flex;align-items:center;gap:1em;margin-top:1em}button{padding:.5em 1em;font:inherit}input{flex:1;min-width:30px;accent-color:#94dccc}output{font-variant-numeric:tabular-nums}
+</style>
+<main><canvas aria-label="镜头画面"></canvas>
+<footer><button disabled>播放</button><input aria-label="选择帧" type="range" min="1" value="1" disabled><output>载入中</output></footer></main>
+<script id="shot" type="application/json">/*data*/</script><script>/*bundle*/</script>
+</html>

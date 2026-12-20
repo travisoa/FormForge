@@ -1,0 +1,5 @@
+[
+  { "key": "widthMm", "type": "number", "unit": "mm", "scope": "design", "min": 1200, "max": 1600, "default": 1300 },
+  { "key": "depthMm", "type": "number", "unit": "mm", "scope": "design", "min": 600, "max": 800, "default": 650 },
+  { "key": "heightMm", "type": "number", "unit": "mm", "scope": "design", "min": 720, "max": 780, "default": 750 }
+]

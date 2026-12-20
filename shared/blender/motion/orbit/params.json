@@ -1,0 +1,9 @@
+{
+  "radiusMm": {"unit":"mm","default":1200,"min":1,"max":100000},
+  "heightMm": {"unit":"mm","default":200,"min":-50000,"max":50000},
+  "startDeg": {"unit":"deg","default":-30,"min":-360,"max":360},
+  "sweepDeg": {"unit":"deg","default":60,"min":-360,"max":360,"nonzero":true},
+  "first": {"unit":"frame","default":1,"min":1,"max":1048573},
+  "last": {"unit":"frame","default":72,"min":2,"max":1048574},
+  "ease": {"unit":"bool","default":true}
+}

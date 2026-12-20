@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3D Modelling · 模型预览</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header>
+    <svg width="34" height="34" viewBox="0 0 36 36" fill="#2e61df" aria-hidden="true">
+      <path d="M18 1 35 10 18 19 1 10Z M1 14 18 23 35 14V20L18 29 1 20Z"/>
+      <path opacity=".58" d="M1 23 18 32 35 23V27L18 36 1 27Z"/>
+    </svg>
+    <strong>3D Modelling</strong>
+    <div id="picker"><select aria-label="切换模型"></select><i data-icon="down"></i></div>
+    <button id="export" disabled><i data-icon="download"></i>导出 GLB</button>
+  </header>
+  <main>
+    <section id="viewport" aria-label="三维预览">
+      <canvas id="scene" aria-label="拖动旋转，滚轮缩放，右键平移"></canvas>
+      <button id="fit" title="适应窗口" aria-label="适应窗口"><i data-icon="fit"></i></button>
+      <canvas id="axes" width="168" height="168" aria-hidden="true"></canvas>
+      <nav aria-label="标准视角">
+        <button data-view="angle" aria-pressed="true"><i data-icon="box"></i>斜视</button>
+        <button data-view="front">正视</button>
+        <button data-view="side">右视</button>
+        <button data-view="top">俯视</button>
+      </nav>
+      <output id="status">正在加载模型…</output>
+    </section>
+    <aside>
+      <section id="params">
+        <div class="heading">
+          <h2><i data-icon="sliders"></i>模型参数</h2>
+          <button id="reset"><i data-icon="reset"></i>重置</button>
+        </div>
+        <div id="gui"></div>
+      </section>
+      <section>
+        <h2><i data-icon="ruler"></i>外廓尺寸 <small>mm</small></h2>
+        <dl>
+          <div><dt>宽</dt><dd id="width">—</dd></div>
+          <div><dt>深</dt><dd id="depth">—</dd></div>
+          <div><dt>高</dt><dd id="height">—</dd></div>
+        </dl>
+      </section>
+      <section id="display">
+        <h2><i data-icon="eye"></i>显示选项</h2>
+        <label>地面网格<input id="grid" type="checkbox" role="switch" checked></label>
+        <label>线框模式<input id="wire" type="checkbox" role="switch"></label>
+        <label>包围盒<input id="bounds" type="checkbox" role="switch"></label>
+      </section>
+      <footer><i data-icon="mouse"></i>拖动旋转 · 滚轮缩放 · 右键平移</footer>
+    </aside>
+  </main>
+  <script type="module" src="./dev.ts"></script>
+</body>
+</html>

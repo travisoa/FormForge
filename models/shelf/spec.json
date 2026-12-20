@@ -1,0 +1,26 @@
+{
+  "id": "shelf",
+  "source": "hybrid",
+  "blender": "5.3.1",
+  "targets": ["web", "print", "render", "video"],
+  "toleranceMm": 0.5,
+  "parts": {
+    "foot": {
+      "widthMm": 40, "depthMm": 40, "heightMm": 30,
+      "shells": 1,
+      "requireBevel": true,
+      "sockets": {
+        "top": { "positionMm": [0, 30, 0], "accepts": "post" }
+      }
+    }
+  },
+  "assembled": { "widthMm": 800, "depthMm": 350, "heightMm": 1200 },
+  "layout": { "boards": 4, "postWidthMm": 32, "boardThicknessMm": 28, "bottomMm": 100 },
+  "web": { "mode": "interactive" },
+  "video": {
+    "version": "v2", "meshes": 12, "textures": 1,
+    "materials": ["natural-oak", "powder-coated-steel", "graphite-rubber"]
+  },
+  "render": { "views": ["angle", "front"], "width": 960, "height": 1200, "maxDiffRatio": 0.005 },
+  "print": { "parts": ["foot"], "minWallMm": 1.2 }
+}

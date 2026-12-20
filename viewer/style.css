@@ -1,0 +1,98 @@
+:root {
+  font-family: "Avenir Next", "PingFang SC", "Microsoft Yahei", sans-serif;
+  color: #202b3b;
+  --blue: #285edc;
+  --muted: #657386;
+  --line: #e4e8ef;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+* { box-sizing: border-box }
+body { margin: 0; height: 100dvh; display: flex; flex-direction: column }
+header, .heading, button, h2, nav, footer, label { display: flex; align-items: center }
+header { padding: 0 26px; min-height: 68px; border-bottom: 1px solid var(--line); gap: 11px }
+strong { font-size: 20px; letter-spacing: -.6px }
+button, select, input { font: inherit; color: inherit; border: 0; background: none }
+button, select, label, input[type=checkbox] { cursor: pointer }
+button { justify-content: center; gap: 8px; border-radius: 8px; font-weight: 500 }
+button:hover { color: var(--blue); background: #f0f5ff }
+button:disabled { opacity: .6; cursor: wait }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px }
+#picker { display: flex; align-items: center; position: relative; margin-left: 12px; border-left: 1px solid var(--line) }
+select { appearance: none; padding: 3px 25px 3px 21px; font-size: 15px; font-weight: 500 }
+#picker svg { position: absolute; right: 0; pointer-events: none }
+#export { margin-left: auto; background: var(--blue); color: white; padding: 10px 18px }
+#export:hover { background: #184ac2 }
+main { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr clamp(300px, 24vw, 354px) }
+#viewport { background: radial-gradient(ellipse at 52% 38%, #fafbfc, #e8edf3); position: relative; min-width: 0 }
+#scene { position: absolute; display: block; width: 100%; height: 100%; touch-action: none; cursor: grab }
+#scene:active { cursor: grabbing }
+#axes { position: absolute; left: 20px; bottom: 16px; width: 84px; pointer-events: none }
+nav, #fit, #status {
+  position: absolute; background: #fffffffa; border-radius: 11px;
+  box-shadow: 0 3px 12px #21375310, 0 1px 3px #2137530a; border: 1px solid #182b440d;
+}
+nav { left: 50%; transform: translateX(-50%); bottom: 28px; padding: 5px; gap: 3px; white-space: nowrap }
+nav button { padding: 8px 17px; color: #4d5d71; border-radius: 7px; font-size: 13px }
+nav button[aria-pressed=true] { color: var(--blue); background: #eaf0ff; font-weight: 600 }
+#fit { right: 22px; top: 22px; padding: 10px }
+#status { top: 45%; left: 50%; transform: translate(-50%,-50%); padding: 16px; overflow-wrap: anywhere }
+#status:empty { display: none }
+aside { overflow: auto; padding: 0 26px; border-left: 1px solid #dce2eb; display: flex; flex-direction: column }
+aside section { padding: 26px 0; border-bottom: 1px solid var(--line) }
+aside section:last-of-type { border: 0 }
+h2 { margin: 0; font-size: 16px; font-weight: 600; gap: 9px }
+h2 svg { color: #485972 }
+#reset { color: var(--muted); margin-left: auto; padding: 5px; gap: 4px; font-size: 13px }
+#reset:hover { color: var(--blue) }
+#reset svg { width: 14px }
+.lil-title, .lil-option .lil-display { display: none }
+.lil-controller { position: relative; margin: 22px 0 0 }
+.lil-name { line-height: 32px; font-weight: 500 }
+.lil-widget input { position: absolute; right: 0; top: 0; height: 32px; width: 70px; text-align: center; background: #f6f8fb; border-radius: 6px; border: 1px solid #dfe5ed; font-weight: 600 }
+[data-unit] .lil-widget input { padding-right: 30px; width: 93px }
+[data-unit]::after { content: attr(data-unit); position: absolute; right: 10px; top: 6px; font-size: 13px; color: var(--muted); pointer-events: none }
+.lil-slider { height: 30px; margin: 6px 8px 0; display: flex; align-items: center; cursor: ew-resize; touch-action: pan-y; position: relative }
+.lil-slider::before, .lil-fill { height: 4px; border-radius: 3px }
+.lil-slider::before { content: ''; position: absolute; width: 100%; background: #e1e6ef }
+.lil-fill { position: relative; background: var(--blue) }
+.lil-fill::after { content: ''; position: absolute; top: -6px; right: -8px; background: white; border: 4px solid var(--blue); width: 8px; height: 8px; border-radius: 50%; box-shadow: 0 1px 3px #23458c30 }
+.limits { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted) }
+small { margin-left: auto; color: var(--muted); font-weight: 400 }
+dl { display: flex; margin: 22px 0 0 }
+dl div { flex: 1; text-align: center }
+dl div+div { border-left: 1px solid var(--line) }
+dt { color: var(--muted); font-size: 13px }
+dd { margin: 3px 0 0; font-size: 20px; font-weight: 600 }
+#display h2 { margin-bottom: 20px }
+label { justify-content: space-between; margin-top: 18px }
+input[type=checkbox] { appearance: none; background: #cdd5e0; width: 34px; border-radius: 12px; padding: 3px; margin: 0 }
+input[type=checkbox]::after { content: ''; display: block; width: 14px; height: 14px; background: white; border-radius: 50%; box-shadow: 0 1px 3px #18335630 }
+input:checked { background: var(--blue) }
+input:checked::after { transform: translateX(14px) }
+footer { margin-top: auto; font-size: 12px; color: var(--muted); padding: 20px 0; gap: 8px }
+@media (max-width: 740px) {
+  header { min-height: 54px; padding: 0 14px; gap: 5px }
+  strong, footer, #axes { display: none }
+  header>svg { width: 28px }
+  #picker { margin: 0; border: 0 }
+  select { padding-left: 6px }
+  #export { font-size: 13px; padding: 8px 12px }
+  main { grid-template-columns: 1fr; grid-template-rows: 56% 44% }
+  aside { border: 0; border-top: 1px solid var(--line); padding: 0 20px }
+  aside section { padding: 14px 0 }
+  nav { bottom: 10px; padding: 3px }
+  nav button { padding: 6px 12px }
+  #fit { right: 12px; top: 12px; padding: 8px }
+  .lil-controller { margin-top: 10px }
+  .lil-slider { margin-top: 2px }
+  dl { margin-top: 12px }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  main { grid-template-columns: 1fr 260px; grid-template-rows: 100% }
+  aside { padding: 0 16px }
+  nav { bottom: 6px }
+  nav button { padding: 4px 8px }
+  #axes { display: none }
+}
+#picker>span { padding-left: 12px; font-weight: 500 }
