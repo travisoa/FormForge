@@ -37,7 +37,7 @@ async function main(entries: Promise<ModelDef[]>, development: boolean) {
     const title = document.createElement('span')
     title.textContent = picker.selectedOptions[0].text
     picker.parentElement!.replaceChildren(title)
-    document.title = title.textContent + ' · 3D Modelling'
+    document.title = title.textContent + ' · FormForge'
   }
   const show = await stage()
   let active: { model: ModelDef, object: Object3D, gui: GUI, values: Values, applied: Values } | undefined

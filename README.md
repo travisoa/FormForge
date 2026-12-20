@@ -1,6 +1,6 @@
-# 3D_Modelling
+# FormForge
 
-基于 Blender 与 Three.js（TypeScript / Vite）的参数化三维资产构建、自动化验收与短片三维工具库。项目在同一仓库内管理多件三维作品，按 `spec.json` 声明的目标自动构建并校验独立交互网页（`web`）、3D 打印网格（`print`）、Blender 离线展示图（`render`）与独立影片资产包（`video`），同时为配套项目 [Video_creation](https://github.com/travisoa/Video_creation_public) 提供室内布景模板、六类相机运镜脚本及 Three.js 刚体镜头预演。
+基于 Blender 与 Three.js（TypeScript / Vite）的参数化三维资产构建、自动化验收与短片三维工具库。项目在同一仓库内管理多件三维作品，按 `spec.json` 声明的目标自动构建并校验独立交互网页（`web`）、3D 打印网格（`print`）、Blender 离线展示图（`render`）与独立影片资产包（`video`），同时为配套项目 [FilmForge](https://github.com/travisoa/FilmForge) 提供室内布景模板、六类相机运镜脚本及 Three.js 刚体镜头预演。
 
 | [砚台书桌](models/writing-desk/README.md) | [可调置物架](models/shelf/README.md) |
 | :--- | :--- |
@@ -28,7 +28,7 @@
 ## 目录结构
 
 ```text
-3D_Modelling/
+FormForge/
 ├── AGENTS.md                 # 代理协作规范、建模导出协议、验收指标与同步边界
 ├── CLAUDE.md                 # Claude Code 入口（引入 AGENTS.md）
 ├── package.json              # Node 脚本与锁定依赖（Three.js、Vite、glTF Transform、Playwright）

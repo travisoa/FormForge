@@ -29,10 +29,10 @@ flowchart TD
     Checker -->|"STL 回读壁厚与拓扑 / 网页与 Cycles 像素对比"| Report
   end
 
-  subgraph Film["4. 短片三维协作 (对接 Video_creation)"]
+  subgraph Film["4. 短片三维协作 (对接 FilmForge)"]
     Templates["共享布景、日光灯组与六类运镜 (shared/blender/)"]
     Previs["Three.js 刚体镜头预演 (tools/previs/)"]
-    VideoPkg & Templates --> FilmStage["Video_creation 片内冻结资产与镜头工程"]
+    VideoPkg & Templates --> FilmStage["FilmForge 片内冻结资产与镜头工程"]
     FilmStage -->|"只读提取相机投影与刚体运动"| Previs
   end
 ```

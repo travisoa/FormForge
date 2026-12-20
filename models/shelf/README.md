@@ -93,7 +93,7 @@ npm run bbox
 
 棚拍环境图 `shared/studio.exr` 取自 Blender 内置 `studiolights/world/studio.exr`（作者 Greg Zaal / Poly Haven，详见 [CC0 授权说明](../../shared/license.txt)）。
 
-影片资产包 `dist/shelf/video/v2/` 由默认整架 GLB 构建并通过 [check-video.py](check-video.py) 复核四脚、四柱、四层板实例与朝向，交付 `asset.blend` 与 `manifest.json` 供 `Video_creation` 整包复制冻结。
+影片资产包 `dist/shelf/video/v2/` 由默认整架 GLB 构建并通过 [check-video.py](check-video.py) 复核四脚、四柱、四层板实例与朝向，交付 `asset.blend` 与 `manifest.json` 供 `FilmForge` 整包复制冻结。
 
 ## 许可
 

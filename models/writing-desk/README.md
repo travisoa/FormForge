@@ -39,7 +39,7 @@ npm run check
 
 ## 影片资产
 
-`npm run check -- writing-desk` 同步构建并验收 `dist/writing-desk/video/v2/`：从脚本重建的原生 `.blend` 工程另存，保留 54 个网格部件、修改器与内嵌木纹贴图，由 [check-video.py](check-video.py) 复核实例与空间布局，随包输出 `asset.blend` 与 `manifest.json` 供 `Video_creation` 整包复制冻结。
+`npm run check -- writing-desk` 同步构建并验收 `dist/writing-desk/video/v2/`：从脚本重建的原生 `.blend` 工程另存，保留 54 个网格部件、修改器与内嵌木纹贴图，由 [check-video.py](check-video.py) 复核实例与空间布局，随包输出 `asset.blend` 与 `manifest.json` 供 `FilmForge` 整包复制冻结。
 
 ## 许可
 
