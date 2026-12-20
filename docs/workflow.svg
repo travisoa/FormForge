@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 290" width="840" height="290" role="img" aria-labelledby="title desc">
+  <title id="title">从建模到交付</title>
+  <desc id="desc">Blender 和 Three.js 按参数建模。网页、打印、渲染与影片资产分别验收，通过后交付。</desc>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; text-anchor: middle; fill: #1c3248; font-size: 17px; font-weight: 600 }
+    .detail { fill: #415970; font-size: 15px; font-weight: 400 }
+    .code { font-family: ui-monospace, "SFMono-Regular", Consolas, monospace; font-size: 14px; font-weight: 500; fill: #405871 }
+    .base { fill: #f6f8fb; stroke: #bfcede }
+    .blue { fill: #eef4ff; stroke: #9cb9ee }
+    .teal { fill: #e6f7f4; stroke: #76beb4 }
+    .output { fill: #193758; stroke: #193758 }
+    .light { fill: #ffffff }
+    .pale { fill: #e2ecfc; font-weight: 400; font-size: 15px }
+    .blueText { fill: #214e9f }
+    .greenText { fill: #006d65 }
+    .left { text-anchor: start }
+    .small { font-size: 16px }
+    .wire { fill: none; stroke: #65819d; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round }
+    .icon { fill: none; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 8 4 0 8z" fill="#65819d"/></marker>
+  </defs>
+  <!-- 单一建模来源 -->
+  <rect class="base" x="2" y="54" width="154" height="190" rx="10"/>
+  <g class="icon" stroke="#2c5073" transform="translate(62.5 71.5) scale(1.03125)"><path d="M16 1 29 8v16l-13 7-13-7V8zM3 8l13 8 13-8m-13 8v15M10 5l13 7"/></g>
+  <text x="79" y="130">参数化建模</text>
+  <text x="79" y="158" class="code">params.json</text>
+  <text x="79" y="187" class="detail">Blender 建模</text>
+  <text x="79" y="211" class="detail">Three.js 装配</text>
+  <path class="wire" d="M156 149H177"/>
+  <path class="wire" d="M177 59V239"/>
+  <!-- 按目标构建与验收 -->
+  <text x="293" y="23" class="blueText small">按目标构建</text>
+  <text x="533" y="23" class="greenText small">独立验收</text>
+  <path class="wire" d="M177 59H194" marker-end="url(#arrow)"/>
+  <rect class="blue" x="198" y="35" width="190" height="48" rx="10"/>
+  <g class="icon" stroke="#3268bc" transform="translate(209 48) scale(0.6875)"><rect x="2" y="4" width="28" height="24" rx="3"/><path d="M2 11h28M7 8h1m4 0h1M8 19h16"/></g>
+  <text x="241" y="65" class="blueText left small">交互网页</text>
+  <text x="345" y="64" class="code">HTML+GLB</text>
+  <path class="wire" d="M388 59H421" marker-end="url(#arrow)"/>
+  <rect class="teal" x="425" y="35" width="216" height="48" rx="10"/>
+  <text x="533" y="65" class="small">安装点、模型预算与截图</text>
+  <path class="wire" d="M641 59H661"/>
+  <path class="wire" d="M177 119H194" marker-end="url(#arrow)"/>
+  <rect class="blue" x="198" y="95" width="190" height="48" rx="10"/>
+  <g class="icon" stroke="#3268bc" transform="translate(209 108) scale(0.6875)"><path d="M5 4h22v5l-7 5v4h-8v-4L5 9zM16 18v4M4 28h24M8 24h16"/></g>
+  <text x="241" y="125" class="blueText left small">打印网格</text>
+  <text x="345" y="124" class="code">STL</text>
+  <path class="wire" d="M388 119H421" marker-end="url(#arrow)"/>
+  <rect class="teal" x="425" y="95" width="216" height="48" rx="10"/>
+  <text x="533" y="125" class="small">尺寸、壁厚与网格拓扑</text>
+  <path class="wire" d="M641 119H661"/>
+  <path class="wire" d="M177 179H194" marker-end="url(#arrow)"/>
+  <rect class="blue" x="198" y="155" width="190" height="48" rx="10"/>
+  <g class="icon" stroke="#3268bc" transform="translate(209 168) scale(0.6875)"><rect x="2" y="4" width="28" height="24" rx="3"/><circle cx="21" cy="11" r="3"/><path d="m2 24 9-10 8 9 4-4 7 7"/></g>
+  <text x="241" y="185" class="blueText left small">离线渲染</text>
+  <text x="345" y="184" class="code">PNG</text>
+  <path class="wire" d="M388 179H421" marker-end="url(#arrow)"/>
+  <rect class="teal" x="425" y="155" width="216" height="48" rx="10"/>
+  <text x="533" y="185" class="small">画幅与基准图像素差异</text>
+  <path class="wire" d="M641 179H661"/>
+  <path class="wire" d="M177 239H194" marker-end="url(#arrow)"/>
+  <rect class="blue" x="198" y="215" width="190" height="48" rx="10"/>
+  <g class="icon" stroke="#3268bc" transform="translate(209 228) scale(0.6875)"><path d="M2 7h11l3 4h14v16H2zM8 16h14M8 21h9"/></g>
+  <text x="241" y="245" class="blueText left small">影片资产</text>
+  <text x="345" y="244" class="code">BLEND</text>
+  <path class="wire" d="M388 239H421" marker-end="url(#arrow)"/>
+  <rect class="teal" x="425" y="215" width="216" height="48" rx="10"/>
+  <text x="533" y="245" class="small">依赖完整性与迁移回读</text>
+  <path class="wire" d="M641 239H661"/>
+  <path class="wire" d="M661 59V239"/>
+  <path class="wire" d="M661 149H680" marker-end="url(#arrow)"/>
+  <!-- 通过后交付 -->
+  <rect class="output" x="684" y="54" width="154" height="190" rx="10"/>
+  <g class="icon" stroke="#e3efff" transform="translate(745 72) scale(1)"><path d="M3 7h26v20H3zM1 2h30v6H1zM10 17l4 4 8-8"/></g>
+  <text x="761" y="130" class="light">验收通过</text>
+  <text x="761" y="158" class="pale">更新 dist/</text>
+  <text x="761" y="187" class="pale">影片端冻结资产</text>
+  <text x="761" y="211" class="pale">布景与镜头预演</text>
+</svg>
