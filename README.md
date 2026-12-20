@@ -1,13 +1,13 @@
 # 3D_Modelling
 
-基于 Blender 与 Three.js（TypeScript / Vite）的参数化三维资产构建、自动化验收与短片三维工具库。项目在同一仓库内管理多件三维作品，按 `spec.json` 声明的目标自动构建并校验独立交互网页（`web`）、3D 打印网格（`print`）、Blender 离线展示图（`render`）与独立影片资产包（`video`），同时为配套项目 `Video_creation` 提供室内布景模板、六类相机运镜脚本及 Three.js 刚体镜头预演。
+基于 Blender 与 Three.js（TypeScript / Vite）的参数化三维资产构建、自动化验收与短片三维工具库。项目在同一仓库内管理多件三维作品，按 `spec.json` 声明的目标自动构建并校验独立交互网页（`web`）、3D 打印网格（`print`）、Blender 离线展示图（`render`）与独立影片资产包（`video`），同时为配套项目 [Video_creation](https://github.com/travisoa/Video_creation_public) 提供室内布景模板、六类相机运镜脚本及 Three.js 刚体镜头预演。
 
 | [砚台书桌](models/writing-desk/README.md) | [可调置物架](models/shelf/README.md) |
 | :--- | :--- |
 | [![胡桃木书桌、深绿色嵌面与黄铜配件](models/writing-desk/preview/render/angle.png)](models/writing-desk/preview/render/angle.png) | [![四层橡木置物架](models/shelf/preview/render/angle.png)](models/shelf/preview/render/angle.png) |
 | 1300 × 650 × 750 mm，54 个网格部件 | 架宽 600–1200 mm，2–6 层 |
 
-[从源码启动预览](tools/examples/README.md)　·　[试播书桌推镜](tools/previs/README.md)　·　[了解六类运镜](shared/blender/README.md)
+[从源码启动预览](tools/examples/README.md) · [试播书桌推镜](tools/previs/README.md) · [了解六类运镜](shared/blender/README.md)
 
 ## 架构与交付流水线
 
@@ -49,7 +49,7 @@ flowchart TD
 ### Blender 与 Three.js 的协同分工
 
 - **资产建模与配置器**：每个部件仅保留单一可编辑来源。自由曲面或设计期确定的规则形体以 Blender（`blender/build.py` 或 `.blend`）为源；需在浏览器内实时调参的几何以及基于 Empty 安装点（`instanceId` + `socketId`）的动态组合以 Three.js（`three/index.ts`）为源。两端统一采用米制场景单位（输入参数按毫米定义并在建模前换算一次）、AgX 色调映射与共享 `shared/studio.exr` 环境光，减少跨端色差，最终外观以各端独立基准复核。
-- **短片资产与预演**　从同一模型导出自带资源的 `asset.blend` 与 `manifest.json`。影片端将资产包复制到片内版本目录，再追加室内布景、灯光和机位。六类 `bpy` 运镜脚本可直接驱动镜头。Three.js 预演页支持播放和逐帧检查，正式镜头修改与渲染由影片端负责。详见 [AGENTS.md](AGENTS.md)。
+- **短片资产与预演**：从同一模型导出自带资源的 `asset.blend` 与 `manifest.json`。影片端将资产包复制到片内版本目录，再追加室内布景、灯光和机位。六类 `bpy` 运镜脚本可直接驱动镜头。Three.js 预演页支持播放和逐帧检查，正式镜头修改与渲染由影片端负责。详见 [AGENTS.md](AGENTS.md)。
 
 ## 目录结构
 
@@ -80,6 +80,11 @@ flowchart TD
 ```
 
 ## 环境与安装
+
+### 系统与硬件要求
+
+- **操作系统**：支持 macOS 与主流 Linux 发行版（macOS 默认读取 `/Applications/Blender.app/Contents/MacOS/Blender`，Linux 或自定义路径通过环境变量 `BLENDER` 指定）。
+- **硬件建议**：仅运行 `npm run dev` 浏览网页预览或 `npm run typecheck` 时，支持 WebGL 2 的集成显卡与 8 GB 内存即可；执行 `npm run check` 全量构建、Cycles 后台固定种子 CPU 渲染及预演导出时，建议使用 6 核以上 CPU 与 16 GB+ 内存。
 
 ### 从源码开始
 
@@ -142,6 +147,11 @@ python3 -m http.server 4173 --bind 127.0.0.1 --directory dist/shelf/web
 | [shelf](models/shelf/README.md) | `hybrid` | `web`、`print`、`render`、`video` | 可调置物架：Blender 生成倒角脚垫与安装点，Three.js 实时生成立柱与橡木层板（架宽 600–1200 mm、2–6 层） |
 | [writing-desk](models/writing-desk/README.md) | `blender` | `web`、`render`、`video` | 砚台书桌：Blender `bpy` 脚本生成圆角胡桃木桌面、深绿书写嵌面、竖纹抽屉、黄铜配件与穿线孔 |
 
+每个模型目录（`models/<id>/`）通过两份 JSON 解耦输入参数与独立验收标准：
+
+- **`params.json`（参数输入）**：数组结构，声明 `key`、`type`、`unit`（毫米 `mm` 或角度 `deg`）、`default`、`min`/`max` 与 `scope`（`"design"` 仅构建期生效，`"web"` 自动在浏览器生成实时调参控件）。
+- **`spec.json`（独立验收）**：声明 `source`（`blender` / `three` / `hybrid`）、锁定 `blender` 版本、`targets`（`web` / `print` / `render` / `video`）、尺寸公差 `toleranceMm`、零件与安装点位姿 `parts`、整模尺寸 `assembled` 以及各目标的预算或壁厚阈值（示例见 `models/shelf/spec.json`）。
+
 ### 短片共享模块与预演
 
 - **室内与灯光模板**（[shared/blender/README.md](shared/blender/README.md)）：包含带格窗与资产槽位的 `room` 室内集合、三点色温 `daylight` 灯组，以及 35 mm / 50 mm 透视机位预设。
@@ -153,6 +163,15 @@ python3 -m http.server 4173 --bind 127.0.0.1 --directory dist/shelf/web
 - 版本库收录两件模型的建模源码、参数、通用工具、测试和八张基准图。GLB、STL、Blender 工程、环境图、打包网页与回归报告均在本地生成。
 - `shared/license.txt` 说明 Blender 自带环境图的来源和许可，仅适用于相应环境图。
 - 新模型的尺寸、程序纹理、预览图和测试输入都可能包含作品细节。生成的预演 HTML 内嵌几何与轨迹，请勿随日志上传。
+
+## 常见问题
+
+- **首次克隆后直接运行 `npm run dev`、`npm run check` 或 `npm run render` 提示缺少 GLB 或环境图**
+  仓库收录了两件模型的建模脚本与八张基准图，但未直接收录二进制预览 GLB 与 HDRI 环境图。首次克隆后先执行 `npm ci`，安装 Blender `5.3.1` 后运行 `node tools/examples/prepare.mjs` 即可在本地从源码生成预览所需的两份 GLB 与 `shared/studio.exr`（详见 [tools/examples/README.md](tools/examples/README.md)），随后即可启动 `npm run dev`。
+- **Playwright 执行报错找不到浏览器**
+  项目的网页验收与整模自动导出固定配置 `channel: "chrome"` 与 `chromiumSandbox: true`，直接调用本机安装的正式版 Google Chrome，不使用 Playwright 自带 Chromium。请确认本机已安装 Google Chrome。
+- **Blender 版本校验不通过或 `print` 目标壁厚检查异常**
+  `tools/check_model.py` 会严格核对本机 Blender 版本与模型 `spec.json` 中的 `blender` 字段一致（当前两件样例均为 `5.3.1`）。此外，毫米 STL 回读验收依赖 Blender 中已启用的 `3D Print Toolbox` 扩展（1.5+）内部 `report.get()` 接口；升级 Blender 或扩展版本后，建议先运行 `npm run check -- shelf` 验证 `0.6 mm` / `2.0 mm` 布尔薄壁测试件检出正常。
 
 ## 许可
 
