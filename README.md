@@ -1,4 +1,4 @@
-# FormForge
+# 🧊FormForge
 
 基于 Blender 与 Three.js（TypeScript / Vite）的参数化三维资产构建、自动化验收与短片三维工具库。项目在同一仓库内管理多件三维作品，按 `spec.json` 声明的目标自动构建并校验独立交互网页（`web`）、3D 打印网格（`print`）、Blender 离线展示图（`render`）与独立影片资产包（`video`），同时为配套项目 [FilmForge](https://github.com/travisoa/FilmForge) 提供室内布景模板、六类相机运镜脚本及 Three.js 刚体镜头预演。
 
