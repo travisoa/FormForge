@@ -40,3 +40,7 @@ npm run check
 ## 影片资产
 
 `npm run check -- writing-desk` 同步构建并验收 `dist/writing-desk/video/v2/`：从脚本重建的原生 `.blend` 工程另存，保留 54 个网格部件、修改器与内嵌木纹贴图，由 [check-video.py](check-video.py) 复核实例与空间布局，随包输出 `asset.blend` 与 `manifest.json` 供 `Video_creation` 整包复制冻结。
+
+## 许可
+
+砚台书桌的建模代码、模型设计、参数、程序纹理、展示图及导出模型中的相应内容均适用项目的 [MIT 许可证](../../LICENSE)。复制全部或实质性部分时，请随副本保留版权声明和 MIT 许可声明。
